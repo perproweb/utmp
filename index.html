@@ -23,7 +23,7 @@
     footer{font-size:80%;padding:2ex 0px;text-align:center;}
     h1,h2,h3,strong{font-weight:500;}
     a{color:#23415a;}
-    a:after{border:1px solid #23415a;display:inline-block;font-size:70%;font-variant:small-caps;margin:0 0 0.1em 0.4em;padding:0em 0.2em;vertical-align:middle;}
+    a:after,.blink{border:1px solid #23415a;display:inline-block;font-size:70%;font-variant:small-caps;margin:0 0 0.1em 0.4em;padding:0em 0.2em;vertical-align:middle;}
     a:hover{color:#38546a;}
     a.apk:after{content:"APK";}
     a.jpg:after{content:"JPG";}
@@ -65,6 +65,8 @@
     footer div .tooltiptext strong::after{content:"d.o.o., Slovenia";margin-left:2pt;}
     p.note{height:4em;margin-right:110px;box-sizing:border-box;}
     .us-flag{height:4em;margin-right:-110px;opacity:0.8;position:absolute;right:0;top:0;width:auto;z-index:-1;}
+    .blink {animation:blink 1s infinite;}
+    @keyframes blink{0%,100%{opacity:1;}50%{opacity:0;}}
   </style>
 </head>
 <body>
@@ -190,7 +192,7 @@ Note: This information describes the current, 2<sup>nd</sup> generation of USB t
 <li>Maxim 1-wire driver <a href="https://usbtemp.s3.amazonaws.com/drivers/1wx86-v405.msi">32-bit</a>, <a href="https://usbtemp.s3.amazonaws.com/drivers/1wx64-v405.msi">64-bit</a> <i>(for Windows from <a href="https://www.analog.com/en/design-center/evaluation-hardware-and-software/1-wire-sdks/download-1wire-ibutton-drivers.html" rel="noreferrer nofollow" target="_blank">Analog</a>)</i></li>
 </ul>
 <ul>
-<li><a href="https://github.com/usbtemp/celsiwire/releases/latest/download/Celsiwire.exe">Celsiwire (Logger with GUI for Windows)</a></li>
+<li><a href="https://github.com/usbtemp/celsiwire/releases/latest/download/Celsiwire.exe">Celsiwire (Logger with GUI for Windows)</a> <span class="blink">NEW</span> <a href="images/celsiwire_chart.png">screenshot 1</a> & <a href="images/celsiwire_status.png">2</a></li>
 <li><a href="https://usbtemp.s3.amazonaws.com/software/digitemp.exe">digitemp.exe (ver. 1.7)</a> <i>(from <a href="https://digitemp.com/software/windows/index.html" rel="noreferrer nofollow" target="_blank">digitemp.com</a>)</i></li>
 <li><a href="https://usbtemp.s3.amazonaws.com/software/onewireviewer.zip">Maxim 1-wire viewer for Windows</a> (needs Maxim 1-wire driver &amp; Java RTE) <i>(from <a href="https://www.analog.com/en/design-center/evaluation-hardware-and-software/1-wire-sdks/viewer.html" rel="noreferrer nofollow" target="_blank">Analog</a>)</i></li>
 <li><a href="https://usbtemp.s3.amazonaws.com/software/logtemp-v225.exe">LogTemp (ver. 2.25)</a> (needs Maxim 1-wire driver) <i>(from <a href="https://www.mrsoft.fi/ohj01en.htm" rel="noreferrer nofollow" target="_blank">MR Soft</a>)</i></li>
