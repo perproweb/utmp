@@ -97,11 +97,10 @@ test -c "$SERIAL_PORT" || exit 2
 NAME=$(basename $0 | cut -d. -f1)
 LOG_FILE="/tmp/$NAME"
 
-TEMP_C=$(utmp-cli -q -s $SERIAL_PORT | cut -d" " -f6)
-if [ $? -eq 0 ]; then
-  wget --post-data "t=${TEMP_C}&key=${KEY}" "$SERVER/poke/$CHANNEL" \
+OUT=$(utmp-cli -q -s "$SERIAL_PORT") || exit 1
+TEMP_C=$(echo "$OUT" | cut -d" " -f6)
+wget --post-data "t=${TEMP_C}&key=${KEY}" "$SERVER/poke/$CHANNEL" \
   -O "${LOG_FILE}-output" >"${LOG_FILE}-wget" 2>&1
-fi
 </pre>
 <p>
   Save upper script to a file, e.g. <samp>/home/yourusername/upload.sh</samp>, and make it executable by <code>chmod u+x /home/yourusername/upload.sh</code>.
